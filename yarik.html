@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D0D0F" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Ярослав Красильников — личная визитка и контакты для связи" />
+  <title>Ярослав Красильников</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Цветовая система (Светлая и тёмная темы)
+       ========================================================================== */
+    :root {
+      --bg: #F6F6F3;
+      --bg-glow-1: rgba(59, 130, 246, 0.07);
+      --bg-glow-2: rgba(124, 58, 237, 0.06);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #FFFFFF;
+      --surface-hover: #FAFAFA;
+      --border: rgba(20, 20, 19, 0.08);
+      --border-hover: rgba(20, 20, 19, 0.18);
+      --text-primary: #141413;
+      --text-secondary: #62625D;
+      --text-muted: #8C8C86;
+      --icon-bg: #F1F1EE;
+      --accent-tg: #229ED9;
+      --accent-max: #6C4DF6;
+      --accent-phone: #16A34A;
+      --shadow-card: 0 20px 50px -24px rgba(15, 15, 14, 0.14), 0 1px 3px rgba(15, 15, 14, 0.04);
+      --shadow-avatar: 0 12px 30px -10px rgba(15, 15, 14, 0.18);
+      --ring-avatar: rgba(20, 20, 19, 0.09);
+      --toast-bg: #141413;
+      --toast-text: #F6F6F3;
+      --radius-card: 28px;
+      --radius-item: 16px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0C0C0E;
+      --bg-glow-1: rgba(56, 189, 248, 0.08);
+      --bg-glow-2: rgba(139, 92, 246, 0.09);
+      --surface: rgba(22, 22, 26, 0.82);
+      --surface-solid: #16161A;
+      --surface-hover: #1D1D22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text-primary: #F3F3F1;
+      --text-secondary: #9C9CA3;
+      --text-muted: #6C6C75;
+      --icon-bg: rgba(255, 255, 255, 0.06);
+      --accent-tg: #38BDF8;
+      --accent-max: #8B73FF;
+      --accent-phone: #4ADE80;
+      --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --shadow-avatar: 0 14px 34px -10px rgba(0, 0, 0, 0.7);
+      --ring-avatar: rgba(255, 255, 255, 0.12);
+      --toast-bg: #F3F3F1;
+      --toast-text: #0C0C0E;
+    }
+
+    /* ==========================================================================
+       Базовый сброс и сетка
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Мягкое фоновое свечение без визуального шума */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.9;
+      will-change: transform;
+    }
+
+    .ambient::before {
+      top: -180px;
+      left: -120px;
+      background: radial-gradient(circle, var(--bg-glow-1) 0%, transparent 70%);
+      animation: driftA 18s ease-in-out infinite alternate;
+    }
+
+    .ambient::after {
+      bottom: -200px;
+      right: -140px;
+      background: radial-gradient(circle, var(--bg-glow-2) 0%, transparent 70%);
+      animation: driftB 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(40px, 30px, 0) scale(1.08); }
+    }
+
+    @keyframes driftB {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(-35px, -25px, 0) scale(1.06); }
+    }
+
+    /* ==========================================================================
+       Основная карточка-визитка
+       ========================================================================== */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 28px 28px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+    }
+
+    /* Кнопка переключения темы */
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), transform 0.2s var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-toggle:hover {
+      background: var(--icon-bg);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* ==========================================================================
+       Блок профиля: Фотография + Имя + Телефон
+       ========================================================================== */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      padding: 4px;
+      border-radius: 50%;
+      border: 1px solid var(--ring-avatar);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-avatar);
+      margin-bottom: 22px;
+      transition: transform 0.45s var(--ease-out), border-color 0.35s var(--ease-out);
+    }
+
+    .avatar-wrap:hover {
+      transform: scale(1.025);
+      border-color: var(--border-hover);
+    }
+
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--icon-bg), var(--surface-hover));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+
+    .avatar-img.loaded {
+      opacity: 1;
+    }
+
+    .avatar-wrap:hover .avatar-img.loaded {
+      transform: scale(1.04);
+    }
+
+    /* Аккуратная заглушка с инициалами, пока рядом не положен файл photo.jpg */
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-primary);
+      user-select: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .avatar-fallback.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .avatar-initials {
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    /* Строка номера телефона с кнопкой быстрого копирования */
+    .phone-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px 4px 14px;
+      border-radius: 999px;
+      background: var(--icon-bg);
+      border: 1px solid transparent;
+      transition: border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+    }
+
+    .phone-row:hover {
+      border-color: var(--border-hover);
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 6px 4px;
+      transition: color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .phone-link svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+    }
+
+    .phone-link:hover svg {
+      color: var(--accent-phone);
+    }
+
+    .copy-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.9);
+    }
+
+    .copy-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Разделитель */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0 20px;
+    }
+
+    /* ==========================================================================
+       Список контактов и соцсетей
+       ========================================================================== */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-item);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), background-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-item:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--icon-bg);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Акцентные цвета иконок при наведении */
+    .contact-item--telegram:hover .contact-icon {
+      background: rgba(34, 158, 217, 0.14);
+      color: var(--accent-tg);
+    }
+
+    .contact-item--max:hover .contact-icon {
+      background: rgba(108, 77, 246, 0.14);
+      color: var(--accent-max);
+    }
+
+    .contact-item--phone:hover .contact-icon {
+      background: rgba(22, 163, 74, 0.14);
+      color: var(--accent-phone);
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .contact-arrow {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.28s var(--ease-out), color 0.28s var(--ease-out);
+    }
+
+    .contact-item:hover .contact-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Нижнее действие: Сохранить контакт (vCard)
+       ========================================================================== */
+    .card-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .save-contact-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), transform 0.2s var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .save-contact-btn:hover {
+      background: var(--icon-bg);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .save-contact-btn:active {
+      transform: scale(0.985);
+    }
+
+    .save-contact-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       Уведомление (Toast) при копировании номера
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.25s var(--ease-out), transform 0.3s var(--ease-out);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================================================
+       Плавное каскадное появление элементов при загрузке
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.65s var(--ease-out) forwards;
+    }
+
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.12s; }
+    .reveal-3 { animation-delay: 0.18s; }
+    .reveal-4 { animation-delay: 0.24s; }
+    .reveal-5 { animation-delay: 0.30s; }
+    .reveal-6 { animation-delay: 0.36s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Адаптация под узкие экраны смартфонов */
+    @media (max-width: 420px) {
+      body {
+        padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+      }
+
+      .card {
+        padding: 34px 20px 22px;
+        border-radius: 24px;
+      }
+
+      .avatar-wrap {
+        width: 118px;
+        height: 118px;
+        margin-bottom: 18px;
+      }
+
+      .name {
+        font-size: 22px;
+      }
+
+      .contact-item {
+        padding: 12px 14px;
+      }
+    }
+
+    /* Уважение к настройке системы «Уменьшение движения» */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="card" role="main">
+    <!-- Переключатель светлой и тёмной темы -->
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Переключить тему оформления"
+      title="Сменить тему"
+    >
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </button>
+
+    <!-- Верхний блок: фотография, имя и номер -->
+    <header class="profile">
+      <div class="avatar-wrap reveal reveal-1">
+        <div class="avatar-inner">
+          <!--
+            Чтобы добавить фотографию, просто положите файл photo.jpg
+            в эту же папку рядом с index.html (или укажите другой путь в src).
+          -->
+          <img
+            src="./photo.jpg"
+            alt="Ярослав Красильников"
+            class="avatar-img"
+            id="avatarImg"
+          />
+          <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">
+            <span class="avatar-initials">ЯК</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="name reveal reveal-2">Ярослав Красильников</h1>
+
+      <div class="phone-row reveal reveal-3">
+        <a href="tel:+79093070522" class="phone-link" aria-label="Позвонить по номеру +7 909 307-05-22">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+7 (909) 307-05-22</span>
+        </a>
+        <button
+          type="button"
+          class="copy-btn"
+          id="copyPhoneBtn"
+          aria-label="Скопировать номер телефона"
+          title="Скопировать номер"
+        >
+          <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <svg id="checkIcon" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="divider reveal reveal-3" aria-hidden="true"></div>
+
+    <!-- Контакты и мессенджеры -->
+    <section aria-label="Мессенджеры и связь">
+      <div class="section-label reveal reveal-4">Связь и мессенджеры</div>
+
+      <nav class="links">
+        <!-- Telegram -->
+        <a
+          href="https://t.me/Jajajama12"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-item contact-item--telegram reveal reveal-4"
+        >
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 4.5 2.5 11.8l6.8 2.4 2.5 6.3 3.4-3.7 4.7 3.4 1.6-15.7Z"/>
+              <path d="m9.3 14.2 8.7-6.7"/>
+            </svg>
+          </span>
+          <span class="contact-info">
+            <span class="contact-title">Telegram</span>
+            <span class="contact-sub">@Jajajama12</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <!-- Мессенджер Макс (MAX) -->
+        <a
+          href="https://max.ru/u/f9LHodD0cOLEkcL4xddgTJ1W3DHMsTQqfAQVojSrJABVR88LW5u2QjOZuZY"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-item contact-item--max reveal reveal-5"
+        >
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-4.7A8.5 8.5 0 1 1 21 11.5Z"/>
+              <path d="M8.5 14.2V9.8l3.5 3 3.5-3v4.4"/>
+            </svg>
+          </span>
+          <span class="contact-info">
+            <span class="contact-title">Макс</span>
+            <span class="contact-sub">Написать в мессенджере MAX</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+        </a>
+
+        <!-- Прямой звонок -->
+        <a
+          href="tel:+79093070522"
+          class="contact-item contact-item--phone reveal reveal-6"
+        >
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </span>
+          <span class="contact-info">
+            <span class="contact-title">Позвонить</span>
+            <span class="contact-sub">+7 (909) 307-05-22</span>
+          </span>
+          <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Кнопка сохранения контакта в телефонную книгу -->
+    <footer class="card-footer reveal reveal-6">
+      <button type="button" class="save-contact-btn" id="saveVcardBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        <span>Сохранить контакт</span>
+      </button>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Номер скопирован</div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const avatarImg = document.getElementById("avatarImg");
+      const avatarFallback = document.getElementById("avatarFallback");
+      const copyPhoneBtn = document.getElementById("copyPhoneBtn");
+      const copyIcon = document.getElementById("copyIcon");
+      const checkIcon = document.getElementById("checkIcon");
+      const saveVcardBtn = document.getElementById("saveVcardBtn");
+      const toast = document.getElementById("toast");
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 2200);
+      }
+
+      /* 1. Инициализация темы (учитывает сохранённый выбор или тему системы) */
+      const savedTheme = localStorage.getItem("card-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+      if (initialTheme === "dark") {
+        root.setAttribute("data-theme", "dark");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        if (nextTheme === "dark") {
+          root.setAttribute("data-theme", "dark");
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        try {
+          localStorage.setItem("card-theme", nextTheme);
+        } catch (e) {
+          /* Игнорируем ограничения приватного режима */
+        }
+      });
+
+      /* 2. Аккуратная загрузка фотографии с резервными инициалами */
+      function showPhoto() {
+        avatarImg.classList.add("loaded");
+        avatarFallback.classList.add("hidden");
+      }
+
+      function showFallback() {
+        avatarImg.classList.remove("loaded");
+        avatarFallback.classList.remove("hidden");
+      }
+
+      if (avatarImg.complete) {
+        if (avatarImg.naturalWidth > 0) {
+          showPhoto();
+        } else {
+          showFallback();
+        }
+      } else {
+        avatarImg.addEventListener("load", showPhoto);
+        avatarImg.addEventListener("error", showFallback);
+      }
+
+      /* 3. Копирование номера телефона в буфер обмена */
+      const rawPhone = "+79093070522";
+
+      function onCopied() {
+        copyIcon.style.display = "none";
+        checkIcon.style.display = "block";
+        showToast("Номер скопирован");
+        setTimeout(function () {
+          copyIcon.style.display = "block";
+          checkIcon.style.display = "none";
+        }, 1800);
+      }
+
+      copyPhoneBtn.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(rawPhone).then(onCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      function fallbackCopy() {
+        const input = document.createElement("textarea");
+        input.value = rawPhone;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        try {
+          document.execCommand("copy");
+          onCopied();
+        } catch (e) {
+          showToast(rawPhone);
+        }
+        document.body.removeChild(input);
+      }
+
+      /* 4. Генерация и скачивание vCard (.vcf) для быстрого сохранения в контакты */
+      saveVcardBtn.addEventListener("click", function () {
+        const vcard = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Красильников;Ярослав;;;",
+          "FN:Ярослав Красильников",
+          "TEL;TYPE=CELL:+79093070522",
+          "URL;TYPE=Telegram:https://t.me/Jajajama12",
+          "URL;TYPE=MAX:https://max.ru/u/f9LHodD0cOLEkcL4xddgTJ1W3DHMsTQqfAQVojSrJABVR88LW5u2QjOZuZY",
+          "NOTE:Telegram: @Jajajama12",
+          "END:VCARD"
+        ].join("\r\n");
+
+        const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Yaroslav_Krasilnikov.vcf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        showToast("Файл контакта скачан");
+      });
+    })();
+  </script>
+</body>
+</html>
